@@ -19,11 +19,11 @@ match platform.system():
 		arkhelper_path = "./dependencies/macos/arkhelper"
 		wit_path       = "./dependencies/wit/wit_macos"
 
-def build_ark(srcs, dest, temp_ark, ark_name, game, excludes):
+def build_ark(srcs, dest, temp_ark, ark_name, game, excludes, split_size = "2147483647"):
 	make_temp_ark(srcs, temp_ark, excludes)
 
 	# build ark
-	run = [arkhelper_path, "dir2ark",  temp_ark, dest, "-n", ark_name, "-s", "2147483647"]
+	run = [arkhelper_path, "dir2ark",  temp_ark, dest, "-n", ark_name, "-s", split_size]
 	match game:
 		case "rb1":
 			run.extend(["-e", "-v", "4"])
